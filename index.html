@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Consent Letter Generator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="file"] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 18px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    button:hover {
+        background: #1e40af;
+    }
+
+    .letter {
+        margin-top: 30px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        display: none;
+    }
+
+    .signature {
+        margin-top: 30px;
+    }
+
+    .signature img {
+        max-height: 80px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Consent Letter Generator</h2>
+
+    <label>Son / Daughter Name</label>
+    <input type="text" id="studentName" placeholder="Enter name" required>
+
+    <label>Date</label>
+    <input type="date" id="date">
+
+    <label>Contact Number (Optional)</label>
+    <input type="text" id="contact" placeholder="Optional">
+
+    <label>Upload Signature</label>
+    <input type="file" id="signature" accept="image/*">
+
+    <button onclick="generateLetter()">Generate Consent Letter</button>
+
+    <div class="letter" id="letter">
+        <h3 style="text-align:center;">Consent Letter</h3>
+        <p id="letterText"></p>
+
+        <p><strong>Date:</strong> <span id="letterDate"></span></p>
+
+        <p id="contactBlock"></p>
+
+        <div class="signature">
+            <p><strong>Signature:</strong></p>
+            <img id="signaturePreview">
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set today's date by default
+    document.getElementById("date").valueAsDate = new Date();
+
+    function generateLetter() {
+        const name = document.getElementById("studentName").value.trim();
+        const date = document.getElementById("date").value;
+        const contact = document.getElementById("contact").value.trim();
+        const signatureInput = document.getElementById("signature");
+
+        if (!name) {
+            alert("Name is required.");
+            return;
+        }
+
+        const letterText = `
+            I, the undersigned, hereby give my consent for my <strong>son/daughter</strong>,
+            <strong>${name}</strong>, a college student, to participate in the
+            <strong>Boundless Rajgir Trip</strong>. I have no objection to his/her
+            participation and travel for the said trip.
+        `;
+
+        document.getElementById("letterText").innerHTML = letterText;
+        document.getElementById("letterDate").innerText = date;
+
+        // Contact number logic
+        const contactBlock = document.getElementById("contactBlock");
+        if (contact) {
+            contactBlock.innerHTML = `<strong>Contact Number:</strong> ${contact}`;
+        } else {
+            contactBlock.innerHTML = "";
+        }
+
+        // Signature preview
+        if (signatureInput.files.length > 0) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById("signaturePreview").src = e.target.result;
+            };
+            reader.readAsDataURL(signatureInput.files[0]);
+        }
+
+        document.getElementById("letter").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
