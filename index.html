@@ -1,151 +1,362 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Consent Letter Generator</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f4f6f8;
-        padding: 20px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boundless Rajgir Trip - Consent Letter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .container {
-        max-width: 800px;
-        margin: auto;
-        background: #fff;
-        padding: 20px;
-        border-radius: 6px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    h2 {
-        margin-bottom: 15px;
-    }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
 
-    label {
-        display: block;
-        margin-top: 12px;
-        font-weight: bold;
-    }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    input[type="text"],
-    input[type="date"],
-    input[type="file"] {
-        width: 100%;
-        padding: 8px;
-        margin-top: 5px;
-    }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
 
-    button {
-        margin-top: 20px;
-        padding: 10px 18px;
-        background: #2563eb;
-        color: white;
-        border: none;
-        cursor: pointer;
-        border-radius: 4px;
-    }
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
 
-    button:hover {
-        background: #1e40af;
-    }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
 
-    .letter {
-        margin-top: 30px;
-        padding: 20px;
-        border: 1px solid #ccc;
-        display: none;
-    }
+        .form-container {
+            padding: 40px;
+        }
 
-    .signature {
-        margin-top: 30px;
-    }
+        .form-group {
+            margin-bottom: 25px;
+        }
 
-    .signature img {
-        max-height: 80px;
-    }
-</style>
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .signature-upload {
+            position: relative;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .file-label:hover {
+            background: #e7ebff;
+            border-color: #764ba2;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .success-message {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <div class="header">
+            <h1>🏔️ Boundless Rajgir Trip</h1>
+            <p>Consent Letter Generator</p>
+        </div>
 
-<div class="container">
-    <h2>Consent Letter Generator</h2>
+        <div class="form-container">
+            <div class="form-group">
+                <label>Parent/Guardian Name <span class="required">*</span></label>
+                <input type="text" id="parentName" placeholder="Enter parent/guardian name" required>
+            </div>
 
-    <label>Son / Daughter Name</label>
-    <input type="text" id="studentName" placeholder="Enter name" required>
+            <div class="form-group">
+                <label>Relation <span class="required">*</span></label>
+                <select id="relation" required>
+                    <option value="">Select relation</option>
+                    <option value="Son">Son</option>
+                    <option value="Daughter">Daughter</option>
+                </select>
+            </div>
 
-    <label>Date</label>
-    <input type="date" id="date">
+            <div class="form-group">
+                <label>Child Name <span class="required">*</span></label>
+                <input type="text" id="childName" placeholder="Enter child's name" required>
+            </div>
 
-    <label>Contact Number (Optional)</label>
-    <input type="text" id="contact" placeholder="Optional">
+            <div class="form-group">
+                <label>Date <span class="required">*</span></label>
+                <input type="date" id="consentDate" required>
+            </div>
 
-    <label>Upload Signature</label>
-    <input type="file" id="signature" accept="image/*">
+            <div class="form-group">
+                <label>Contact Number (Optional)</label>
+                <input type="tel" id="contactNumber" placeholder="Enter contact number">
+            </div>
 
-    <button onclick="generateLetter()">Generate Consent Letter</button>
+            <div class="form-group signature-upload">
+                <label>Upload Signature <span class="required">*</span></label>
+                <label for="signatureFile" class="file-label">
+                    📁 Click to upload signature image
+                </label>
+                <input type="file" id="signatureFile" accept="image/*" required>
+                <div class="file-name" id="fileName"></div>
+            </div>
 
-    <div class="letter" id="letter">
-        <h3 style="text-align:center;">Consent Letter</h3>
-        <p id="letterText"></p>
+            <button class="submit-btn" id="submitBtn" onclick="generateConsent()">
+                📄 Generate & Download Consent Letter
+            </button>
 
-        <p><strong>Date:</strong> <span id="letterDate"></span></p>
-
-        <p id="contactBlock"></p>
-
-        <div class="signature">
-            <p><strong>Signature:</strong></p>
-            <img id="signaturePreview">
+            <div class="success-message" id="successMessage">
+                ✅ Consent letter downloaded successfully!
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    // Set today's date by default
-    document.getElementById("date").valueAsDate = new Date();
+    <script>
+        // Set today's date as default
+        document.getElementById('consentDate').valueAsDate = new Date();
 
-    function generateLetter() {
-        const name = document.getElementById("studentName").value.trim();
-        const date = document.getElementById("date").value;
-        const contact = document.getElementById("contact").value.trim();
-        const signatureInput = document.getElementById("signature");
+        // Show selected file name
+        document.getElementById('signatureFile').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name || '';
+            document.getElementById('fileName').textContent = fileName ? `Selected: ${fileName}` : '';
+            updateButtonState();
+        });
 
-        if (!name) {
-            alert("Name is required.");
-            return;
+        function validateForm() {
+            const parentName = document.getElementById('parentName').value.trim();
+            const relation = document.getElementById('relation').value;
+            const childName = document.getElementById('childName').value.trim();
+            const consentDate = document.getElementById('consentDate').value;
+            const signatureFile = document.getElementById('signatureFile').files[0];
+
+            return parentName && relation && childName && consentDate && signatureFile;
         }
 
-        const letterText = `
-            I, the undersigned, hereby give my consent for my <strong>son/daughter</strong>,
-            <strong>${name}</strong>, a college student, to participate in the
-            <strong>Boundless Rajgir Trip</strong>. I have no objection to his/her
-            participation and travel for the said trip.
-        `;
-
-        document.getElementById("letterText").innerHTML = letterText;
-        document.getElementById("letterDate").innerText = date;
-
-        // Contact number logic
-        const contactBlock = document.getElementById("contactBlock");
-        if (contact) {
-            contactBlock.innerHTML = `<strong>Contact Number:</strong> ${contact}`;
-        } else {
-            contactBlock.innerHTML = "";
+        function updateButtonState() {
+            document.getElementById('submitBtn').disabled = !validateForm();
         }
 
-        // Signature preview
-        if (signatureInput.files.length > 0) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById("signaturePreview").src = e.target.result;
-            };
-            reader.readAsDataURL(signatureInput.files[0]);
+        // Add event listeners
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('input', updateButtonState);
+            input.addEventListener('change', updateButtonState);
+        });
+
+        function generateConsent() {
+            if (!validateForm()) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            const parentName = document.getElementById('parentName').value;
+            const relation = document.getElementById('relation').value;
+            const childName = document.getElementById('childName').value;
+            const consentDate = document.getElementById('consentDate').value;
+            const contactNumber = document.getElementById('contactNumber').value || 'Not Provided';
+
+            const dateObj = new Date(consentDate);
+            const formattedDate = dateObj.toLocaleDateString('en-IN', { 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+
+            const consentContent = `
+CONSENT LETTER
+BOUNDLESS RAJGIR TRIP
+
+Date: ${formattedDate}
+
+To Whom It May Concern,
+
+I, ${parentName}, parent/guardian of ${childName} (my ${relation}), hereby give my consent for their participation in the Boundless Rajgir Trip.
+
+Contact Number: ${contactNumber}
+
+DECLARATION:
+I understand that this trip involves outdoor activities and travel. I hereby:
+
+1. Grant permission for ${childName} to participate in all scheduled activities during the Boundless Rajgir Trip.
+
+2. Acknowledge that I have been informed about the nature of activities and potential risks involved.
+
+3. Authorize the trip organizers to seek emergency medical treatment if required.
+
+4. Release the organizers from any liability arising from accidents or injuries during the trip, except in cases of gross negligence.
+
+5. Agree to abide by all rules and regulations set by the trip organizers.
+
+
+Signature: [Uploaded Signature - See attached]
+
+Name: ${parentName}
+Date: ${formattedDate}
+
+
+---
+This is a computer-generated consent letter for the Boundless Rajgir Trip.
+For queries, please contact the trip organizers.
+            `.trim();
+
+            // Create and download the file
+            const blob = new Blob([consentContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rajgir_Consent_${childName.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
         }
 
-        document.getElementById("letter").style.display = "block";
-    }
-</script>
-
+        // Initialize button state
+        updateButtonState();
+    </script>
 </body>
 </html>
